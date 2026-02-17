@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Tail Blood Vessel Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <button id="startQuizBtn" class="quiz-side-btn">📝 ทำแบบทดสอบ</button>
+        <div class="visual-viewport" id="viewport">
+            <div class="scanlines"></div>
+            <img src="Fish.webp" id="fishImage" alt="Fish Graphic">
+            <video id="bloodVideo" loop muted playsinline>
+                <source src="Bloodflow.mp4" type="video/mp4">
+            </video>
+        </div>
+        
+        <div class="controls">
+            <input type="range" id="zoomSlider" min="0" max="100" value="0">
+            <p id="zoomText">🔍 กำลังขยาย: 1.0x</p>
+        </div>
+
+    </div>
+
+    <div class="shortcut-hint" id="hint">
+        <span>💡 กดปุ่ม <kbd>E</kbd> เพื่อเปิดแผงข้อมูล</span>
+    </div>
+
+    <div id="infoSidebar" class="sidebar">
+        <h2>🔬 ข้อมูลการไหลเวียน</h2>
+        <hr>
+        <div class="sidebar-scroll">
+             <p>หางปลาเป็นจุดที่นิยมใช้ศึกษาการไหลเวียนของเลือด เพราะมีความบางและโปร่งแสง</p>
+             <div class="info-card">
+                <h4 style="color: #ff4d4d;">🔴 Artery (หลอดเลือดแดง)</h4>
+                <p>อัตราการไหลของเลือดเร็วที่สุดเนื่องจากมีแรงดันของออกซิเจนสูง ทิศทางการไหลจากหัวปลาไปหางปลา</p>
+            </div>
+            <div class="info-card">
+                <h4 style="color: #3498db;">🔵 Vein (หลอดเลือดดำ)</h4>
+                <p>อัตราการไหลของเลือดไหลช้าที่สุดเนื่องจากมีแรงดันของออกซิเจนต่ำและคาร์บอนไดออกไซด์สูง ทิศทางการไหลจากหางปลากลับไปที่หัวปลา</p>
+            </div>
+            <div class="info-card">
+                <h4 style="color: #2ecc71;">🟢 Capillary (หลอดเลือดฝอย)</h4>
+                <p>ขนาดเล็กที่สุด เชื่อมต่อระหว่างหลอดเลือด Vein และ Artery มีอัตราไหลของเลือดคงที่</p>
+            </div>
+        </div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8em; color: #888; text-align: center;">กด E เพื่อปิด</p>
+    </div>
+
+    <div id="quizOverlay" class="quiz-overlay">
+        <div class="quiz-container">
+            <div id="quiz-box">
+                <h2 id="questionText">คำถาม</h2>
+                <div id="optionsContainer" class="options-grid"></div>
+                <button id="submitBtn" class="submit-btn hidden">ส่งคำตอบ</button>
+            </div>
+
+            <div id="resultBox" class="hidden">
+                <img src="Hoi.jpg" id="congratsImg" class="hidden" alt="Congrats">
+                <h1 id="scoreDisplay"></h1>
+                <button onclick="location.reload()" class="retry-btn">เริ่มใหม่</button>
+
+            </div>
+
+            <button id="closeQuizBtn" class="cancel-btn">ยกเลิก</button>
+        </div>
+    </div>
+
+    <audio id="ambientSound" src="Am.mp3" loop></audio>
+    <audio id="clickSound" src="Click.mp3"></audio>
+    <audio id="successSound" src="yay.mp3"></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@200;400;600&display=swap');
+
+/* --- โค้ดเดิมที่คุณส่งมา --- */
+body {
+    margin: 0; padding: 0; overflow: hidden;
+    font-family: 'Kanit', sans-serif;
+    background-color: #0b0e14;
+    background-image: radial-gradient(#1a202c 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: white;
+}
+.container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+.visual-viewport { width: 85vw; height: 65vh; position: relative; overflow: hidden; border: 2px solid rgba(52, 152, 219, 0.5); border-radius: 12px; background-color: #000; }
+.scanlines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); background-size: 100% 4px; z-index: 5; pointer-events: none; }
+#fishImage { width: 100%; height: 100%; object-fit: contain; transition: transform 0.1s ease-out; transform-origin: 85% 50%; z-index: 1; }
+#bloodVideo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; z-index: 2; pointer-events: none; }
+.controls { margin-top: 20px; text-align: center; width: 400px; }
+#zoomSlider { width: 100%; appearance: none; -webkit-appearance: none; height: 6px; background: #333; border-radius: 5px; outline: none; }
+#zoomSlider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: #3498db; border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px #3498db; }
+.sidebar { position: fixed; top: 0; right: -450px; width: 400px; height: 100%; background-color: rgba(10, 15, 20, 0.95); backdrop-filter: blur(15px); padding: 30px; transition: right 0.4s ease-in-out; z-index: 100; border-left: 3px solid #3498db; box-sizing: border-box; }
+.sidebar.active { right: 0; }
+.info-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+.shortcut-hint { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: rgba(52, 152, 219, 0.2); padding: 10px 20px; border-radius: 50px; z-index: 10; }
+kbd { background: #fff; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+
+/* --- ส่วนใหม่ที่เพิ่มเข้ามา --- */
+.quiz-side-btn {
+    position: fixed; left: 0; top: 40%;
+    background: #e67e22; color: white; border: none;
+    padding: 20px 10px; border-radius: 0 10px 10px 0;
+    cursor: pointer; z-index: 50;
+    writing-mode: vertical-rl; text-orientation: mixed;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+.quiz-overlay {
+    position: fixed; bottom: -100%; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    transition: bottom 0.5s ease-in-out;
+    z-index: 200; display: flex; justify-content: center; align-items: center;
+}
+.quiz-overlay.active { bottom: 0; }
+.quiz-container { width: 90%; max-width: 500px; text-align: center; }
+.options-grid { display: grid; gap: 10px; margin: 25px 0; }
+.option-btn { background: #1f2937; color: white; border: 2px solid #374151; padding: 15px; border-radius: 8px; cursor: pointer; font-family: 'Kanit'; transition: 0.2s; }
+.option-btn.selected { border-color: #3498db; background: #1e3a8a; }
+.submit-btn { background: #27ae60; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-size: 1.1em; }
+.hidden { display: none; }
+#congratsImg { width: 150px; margin-bottom: 15px; }
+.retry-btn { margin-top: 15px; padding: 10px 20px; background: #3498db; border: none; color: white; border-radius: 5px; cursor: pointer; }
+.cancel-btn { margin-top: 25px; background: none; border: none; color: #888; cursor: pointer; }
